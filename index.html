@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ashfall — RPG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div><span>ASHFALL</span><small>CRÓNICAS DEL VACÍO</small></div>
+      </div>
+      <div class="top-actions">
+        <button id="saveBtn" class="icon-btn" title="Guardar partida">◇</button>
+        <button id="helpBtn" class="icon-btn" title="Ayuda">?</button>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="left-panel panel">
+        <div class="portrait-wrap">
+          <canvas id="portrait" width="190" height="190"></canvas>
+          <div class="level-badge" id="levelBadge">LV. 1</div>
+        </div>
+        <div class="hero-name">KAEL <small>EL EXILIADO</small></div>
+
+        <div class="stat-block">
+          <div class="stat-row"><span>PV</span><div class="bar hp"><i id="hpBar"></i></div><strong id="hpText">86/86</strong></div>
+          <div class="stat-row"><span>PE</span><div class="bar mp"><i id="mpBar"></i></div><strong id="mpText">42/42</strong></div>
+          <div class="stat-row"><span>EXP</span><div class="bar xp"><i id="xpBar"></i></div><strong id="xpText">0/100</strong></div>
+        </div>
+
+        <div class="gear-grid">
+          <div><span>Arma</span><strong id="weaponName">Espada oxidada</strong><em id="weaponAtk">+4 ATQ</em></div>
+          <div><span>Armadura</span><strong id="armorName">Manto raído</strong><em id="armorDef">+2 DEF</em></div>
+        </div>
+
+        <div class="inventory">
+          <div class="section-title">Mochila <span id="gold">◈ 24</span></div>
+          <div id="items" class="items"></div>
+        </div>
+      </aside>
+
+      <section class="world-panel panel">
+        <div class="world-header">
+          <div><small>REGIÓN I</small><h1 id="zoneName">Bosque de Ceniza</h1></div>
+          <div class="weather"><span id="weatherIcon">◉</span><strong id="weatherName">Nieblas bajas</strong></div>
+        </div>
+        <canvas id="world" width="720" height="420"></canvas>
+        <div class="world-overlay" id="worldOverlay">
+          <canvas id="encounterCanvas" width="720" height="420"></canvas>
+          <div class="combat-ui">
+            <div class="enemy-name"><small>HOSTIL</small><strong id="enemyName">Warg sombrío</strong></div>
+            <div class="enemy-hp"><i id="enemyHpBar"></i></div>
+            <div class="battle-log" id="battleLog">Una sombra emerge entre los árboles.</div>
+            <div class="battle-actions" id="battleActions">
+              <button data-action="attack">⚔ <span>Atacar</span></button>
+              <button data-action="skill">✦ <span>Filocer</span></button>
+              <button data-action="guard">◆ <span>Bloquear</span></button>
+              <button data-action="potion">✚ <span>Poción</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="location-card" id="locationCard"><small>LOCALIZACIÓN</small><strong>Raíz antigua</strong></div>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="section-title">Misiones</div>
+        <div class="quest active">
+          <i></i><div><small>PRINCIPAL</small><strong>Eco del vacío</strong><p id="questText">Encuentra el altar antiguo.</p><div class="progress"><b id="questProgress"></b></div></div>
+        </div>
+        <div class="quest"><i></i><div><small>LATERAL</small><strong>Piel de warg</strong><p id="sideQuestText">Caza 0/3 wargs.</p></div></div>
+
+        <div class="section-title map-title">Mapa</div>
+        <canvas id="map" width="290" height="180"></canvas>
+
+        <div class="controls">
+          <div class="dpad">
+            <button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+          </div>
+          <div class="key-help"><kbd>WASD</kbd><span>Mover</span><kbd>E</kbd><span>Interactuar</span></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close">×</button><h2 id="modalTitle">Aventura</h2><div id="modalBody"></div></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
